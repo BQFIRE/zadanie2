@@ -4,7 +4,7 @@ namespace zadanie2.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class TaskaController: ControllerBase
+    public class TaskaController : ControllerBase
     {
         private static List<TaskItem> tasks = new()
         {
@@ -13,9 +13,31 @@ namespace zadanie2.Controllers
             new TaskItem { Id = 3, Name = "Сдать экзамен", Status = false }
         };
         [HttpGet]
-        public ActionResult GetAll()
+        public IActionResult GetAll()
         {
             return Ok(tasks);
+        }
+    [HttpPatch("{id}")]
+        public IActionResult UpdateStatus(int id, bool status)
+        {
+            var task = tasks.FirstOrDefault(t => t.Id == id);
+            if (task == null)
+            {
+                return NotFound();
+            }
+            task.Status = status;
+            return Ok(task);
+        }
+        [HttpDelete("{id}")]
+        public IActionResult Delete(int id)
+        {
+            var task = tasks.FirstOrDefault(t => t.Id == id);
+            if (task == null)
+            {
+                return NotFound();
+            }
+            tasks.Remove(task);
+            return Ok();
         }
     }
 }
